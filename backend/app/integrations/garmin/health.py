@@ -83,11 +83,3 @@ class HealthAPI:
         return self.client.call(
             f"/fitnessage-service/fitnessage/v2/{calendar_date}"
         )
-
-    # Daily summaries
-    def get_daily_summaries(self, start_date, end_date):
-        """Return user daily summaries for an inclusive date range."""
-        return self.client.call(
-            "/usersummary-service/v2/dailysummaries",
-            query={"startDate": start_date, "endDate": end_date},
-        )

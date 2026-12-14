@@ -46,3 +46,11 @@ class UserAPI:
         return self.client.call(
             f"/nutrition-service/food/logs/{calendar_date}"
         )
+
+    # Daily user summary
+    def get_user_daily_summary(self, calendar_date):
+        """Return the full daily user summary for a calendar date."""
+        return self.client.call(
+            "/usersummary-service/usersummary/daily",
+            query={"calendarDate": calendar_date},
+        )
