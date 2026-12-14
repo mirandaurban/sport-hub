@@ -9,3 +9,14 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.pytest_env]
+env_files = ["../.env"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-recording",
+    "vcrpy",
+    "pytest-env",
+]
