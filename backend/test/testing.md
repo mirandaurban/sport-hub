@@ -187,3 +187,42 @@ python -m pytest --record-mode=once test/test_garmin.py::test_get_body_battery -
 ```
 
 4. Revisa el YAML generado (sin secretos), commitéalo junto con el test.
+
+---
+
+## 6. Generar `shapes.json` (estructura de las respuestas)
+
+Para tener una referencia persistente de **qué devuelve cada endpoint**
+(tipos, claves, longitudes), hay un script que recorre todas las APIs,
+ejecuta cada método con argumentos de ejemplo y vuelca un resumen estructural
+en `test/out/shapes.json`.
+
+### 6.1. Qué contiene
+
+Un objeto con la forma:
+
+```json
+{
+  "activities": {
+    "get_activities": {
+      "ok": true,
+      "shape": {
+        "type": "list",
+        "length": 5,
+        "items": [
+          {
+            "type": "dict",
+            "keys": ["activityId", "activityName", "activityType", "..."],
+            "values": {
+              "activityId": {"type": "int", "value": 25043824747}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "health": { ... },
+  "womens_health": { ... },
+  "user": { ... }
+}
+```

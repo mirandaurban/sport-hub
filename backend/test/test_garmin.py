@@ -2,6 +2,7 @@
 Testing Garmin endpoints.
 """
 import pytest
+import io, zipfile
 
 DATE = "2026-11-10"
 START_DATE = "2026-11-01"
@@ -57,10 +58,11 @@ def test_get_activity_workouts(activities):
 @pytest.mark.vcr
 def test_download_activity(activities):
     data = activities.download_activity(EXAMPLE_ACTIVITY)
-    assert data is not None
     assert isinstance(data, (bytes, bytearray))
     assert len(data) > 0
-    print(f"\nActivity file size: {len(data)} bytes")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        assert len(z.namelist()) > 0
+    print(f"\nActivity ZIP size: {len(data)} bytes, files={z.namelist()}")
 
 
 @pytest.mark.vcr
