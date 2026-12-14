@@ -11,7 +11,6 @@ load_dotenv()
 
 API_URL = "https://personal.connectapi.garmin.com"
 
-
 class GarminClient:
 
     def __init__(self):
@@ -81,4 +80,18 @@ class GarminClient:
         )
 
         response.raise_for_status()
-        return response.json()
+
+        content_type = response.headers.get("Content-Type", "")
+        if "application/json" in content_type or response.content[:1] in (b"{", b"["):
+            return response.json()
+        return response.content
+
+    def close(self):
+        """Close the underlying HTTP session."""
+        self.session.close()
+
+    def __enter__(self):
+        return self.connect()
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
