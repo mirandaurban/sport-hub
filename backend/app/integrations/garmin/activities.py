@@ -53,10 +53,12 @@ class ActivitiesAPI:
         )
 
     def download_activity(self, activity_id):
-        """Download the original file (ZIP bytes) for a specific activity."""
         activity_id = str(activity_id)
         return self.client.call(
-            f"/download-service/files/activity/{activity_id}"
+            f"/download-service/files/activity/{activity_id}",
+            headers={
+                "Accept": "application/zip, application/x-zip-compressed, application/octet-stream"
+            },
         )
 
     def get_wellness_activities(self, from_date, until_date):

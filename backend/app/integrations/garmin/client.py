@@ -68,7 +68,6 @@ class GarminClient:
             "Authorization": f"Bearer {self.token}",
             "Accept": "application/json",
         }
-
         if headers:
             request_headers.update(headers)
 
@@ -76,14 +75,22 @@ class GarminClient:
             API_URL + path,
             headers=request_headers,
             params=query or {},
-            timeout=30
+            timeout=30,
         )
-
         response.raise_for_status()
 
-        content_type = response.headers.get("Content-Type", "")
-        if "application/json" in content_type or response.content[:1] in (b"{", b"["):
-            return response.json()
+        accept = request_headers.get("Accept", "")
+        wants_json = "application/json" in accept and "octet-stream" not in accept
+
+        content_type = response.headers.get("Content-Type", "").lower()
+        is_json = "application/json" in content_type or "text/json" in content_type
+
+        if is_json and wants_json:
+            try:
+                return response.json()
+            except ValueError:
+                return response.content
+
         return response.content
 
     def close(self):
